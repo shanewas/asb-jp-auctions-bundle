@@ -1,0 +1,20 @@
+persona:
+  name: "miyazaki-vintage-seiko-collector"
+  display_name: "宮崎 30代男性"
+  description: "vintage Seiko collector, JP residential IP"
+  region: jp
+  locale: ja-JP
+  timezone: Asia/Tokyo
+  residential_proxy: null
+  headers:
+    extra:
+      Referer: "https://auctions.yahoo.co.jp/"
+warm_up:
+  enabled: true
+  duration_s: 300
+cooldown:
+  after_n_searches: 100
+  duration_s: 14400
+  on_429: 3600
+  on_503: 3600
+  on_captcha: 86400

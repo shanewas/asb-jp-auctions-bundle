@@ -1,0 +1,4 @@
+include LICENSE
+include README.md
+recursive-include src/asb_jp_auctions *.yaml
+recursive-include src/asb_jp_auctions py.typed

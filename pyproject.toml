@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asb-jp-auctions-bundle"
+version = "0.1.0"
+description = "Japanese auction/flea-market monitor — Yahoo Auctions & Mercari (read-only)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "asb-jp-auctions contributors" }]
+keywords = ["yahoo-auctions", "mercari", "japan", "scraping", "monitor"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.27",
+    "selectolax>=0.3",
+    "pydantic>=2.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+browser = [
+    "agentic-stealth-browser>=2.5",
+]
+notify = []
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov",
+    "respx>=0.21",
+    "ruff",
+    "mypy>=1.8",
+    "types-PyYAML",
+]
+
+[project.scripts]
+asb-jp-auctions = "asb_jp_auctions.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/example/asb-jp-auctions-bundle"
+Documentation = "https://github.com/example/asb-jp-auctions-bundle#readme"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+asb_jp_auctions = ["py.typed", "persona/*.yaml"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+markers = [
+    "live_network: tests that hit real auction sites",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+ignore = ["SIM113"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+packages = ["asb_jp_auctions"]
+exclude = ["src/asb_jp_auctions/sites/_browser\\.py"]
+
+[[tool.mypy.overrides]]
+module = "selectolax.*"
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["asb_jp_auctions"]
+omit = ["*/tests/*", "*/_browser.py"]
